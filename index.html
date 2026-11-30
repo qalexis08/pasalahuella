@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teleprompter · Pasá la huella</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,600&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="row">
+    <div id="clock" class="bc">3:00</div>
+    <div class="now"><small>EN PANTALLA</small><div id="slideNow" class="bc">1 · La pregunta</div></div>
+  </div>
+  <div id="next">Próximo: <b>avanzá a la 2</b></div>
+  <div class="bar"><i id="prog"></i></div>
+</header>
+
+<div id="scroller"><div id="script"></div></div>
+<div id="line"></div>
+
+<footer>
+  <div class="grp"><button id="aMinus" aria-label="Texto más chico">A−</button><button id="aPlus" aria-label="Texto más grande">A+</button></div>
+  <button id="go">EMPEZAR</button>
+  <div class="grp"><button id="slower" aria-label="Más lento">−</button><span id="speed">1,00×</span><button id="faster" aria-label="Más rápido">+</button></div>
+  <button id="reset" aria-label="Reiniciar">↺</button>
+</footer>
+
+<div id="count"><div class="bc" id="cnum">3</div><p>EMPIEZA EL TIEMPO</p></div>
+
+<script src="script.js"></script>
+</body>
+</html>

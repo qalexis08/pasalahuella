@@ -1,0 +1,48 @@
+/* VOICE: herramienta de escenario, calma y legible a un brazo de distancia
+   IDEA: la pantalla de un reloj de trail que corre contigo
+   PICTURE: el propio guion desplazándose, con marcas naranjas de avance y clic
+   COLOUR and TYPE: azul noche, crema, naranja Araikani; Barlow Condensed + Inter
+   LAYOUT: barra fija con tiempo y diapositiva, guion grande, línea de lectura, controles abajo */
+:root{color-scheme:dark;--bg:#162B39;--bg2:#10212C;--ink:#F3EFE6;--dim:#8E989E;--ora:#D2682A;--ora2:#B34700;--fs:30px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.bc{font-family:'Barlow Condensed',Inter,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+header{position:fixed;inset:0 0 auto 0;z-index:5;background:var(--bg2);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid #ffffff14}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#clock{font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+#clock.warn{color:var(--ora)} #clock.over{color:#ff5a3c}
+.now{text-align:right}
+.now small{display:block;font-size:13px;color:var(--dim);letter-spacing:.12em;font-weight:700}
+#slideNow{font-size:24px;line-height:1.05}
+#next{margin-top:8px;font-size:14px;color:var(--dim);font-weight:700;letter-spacing:.06em}
+#next b{color:var(--ora)}
+.bar{height:4px;background:#ffffff1a;margin-top:8px;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ora2)}
+#scroller{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#scroller::-webkit-scrollbar{display:none}
+#script{padding:0 20px;max-width:760px;margin:0 auto}
+.pad{height:60vh}.padEnd{height:70vh}
+.t{font-size:var(--fs);line-height:1.42;font-weight:500;margin:0 0 .55em}
+.t em{font-style:normal;color:var(--ora)}
+.p{color:var(--dim);font-weight:700;letter-spacing:.1em;padding:0 .15em}
+.slide{display:flex;align-items:center;gap:12px;margin:1.4em 0 .7em;padding:10px 14px;background:var(--ora2);color:var(--ink);border-radius:6px}
+.slide .n{font-size:40px;line-height:1;min-width:1.4em}
+.slide .lbl{font-size:13px;letter-spacing:.14em;font-weight:700;font-family:Inter}
+.slide .nm{font-size:26px;line-height:1}
+.slide.first{background:transparent;border:2px solid var(--ora2)}
+.clic{display:inline-block;font-family:Inter;font-weight:700;font-size:calc(var(--fs)*.55);letter-spacing:.12em;color:var(--ora);border:2px solid var(--ora);border-radius:40px;padding:.15em .7em;margin:0 .25em;vertical-align:.18em;white-space:nowrap}
+.done{opacity:.35}
+#line{position:fixed;left:0;right:0;top:40%;height:0;border-top:2px dashed #D2682A88;z-index:3;pointer-events:none}
+#line::before{content:'';position:absolute;left:6px;top:-9px;border:8px solid transparent;border-left:12px solid var(--ora)}
+footer{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--bg2);border-top:1px solid #ffffff14;padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+button{font:700 15px Inter,sans-serif;color:var(--ink);background:#ffffff12;border:0;border-radius:10px;min-height:48px;min-width:44px;padding:0 10px}
+button:focus-visible{outline:3px solid var(--ora)}
+#go{background:var(--ora2);font-size:18px;letter-spacing:.08em;flex:1 0 100%;order:9;min-height:54px}
+.grp{display:flex;gap:4px;align-items:center}
+#speed{font-size:12px;color:var(--dim);min-width:2.8em;text-align:center;font-weight:700}
+#count{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:#162B39ee;flex-direction:column}
+#count .bc{font-size:200px;line-height:1;color:var(--ora)}
+#count p{color:var(--dim);font-weight:700;letter-spacing:.14em;font-size:14px;margin:0}
+#help{font-size:15px;color:var(--dim);line-height:1.5;margin:0 0 1em}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
